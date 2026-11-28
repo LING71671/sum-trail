@@ -24,6 +24,8 @@ The opening proof demonstrates signs in three moves. The full print is revealed 
 
 Codex assisted with the implementation and bilingual rules text.
 
+Footstep recordings by IENBA, edited from [Generic Footsteps](https://freesound.org/people/IENBA/sounds/702399/) and [Cartoon Character Footsteps](https://freesound.org/people/IENBA/sounds/748476/) under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+
 ## Author and check a proof
 
 The order data contains a square `weights` array of positive tile values, signed run clues in `rows` and `columns`, zero-based `start` and `end` coordinates. Use `pnpm analyze <order.json>` to check that there is one signed print that can be walked and see its shortest route. Seeded generation samples line clues against the weighted grid and verifies both the print and the route.

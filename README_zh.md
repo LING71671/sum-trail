@@ -24,6 +24,8 @@ pnpm analyze --seed 47
 
 游戏代码和双语规则文案使用了 Codex 辅助。
 
+脚步音效来自 IENBA 的拟音实录，经剪辑后使用。素材采用 [CC0](https://creativecommons.org/publicdomain/zero/1.0/) 授权。[木桌脚步](https://freesound.org/people/IENBA/sounds/702399/) · [纸箱敲击](https://freesound.org/people/IENBA/sounds/748476/)
+
 ## 写题与验题
 
 题目数据包含正整数方阵 `weights`、行线索 `rows`、列线索 `columns`、从零开始计的坐标 `start` 和 `end`。用 `pnpm analyze <题目文件.json>` 校验可走的印样是否唯一，并查看最短走法。生成器先从版面抽取行列线索，再校验印样与实际走法。

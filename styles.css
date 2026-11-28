@@ -205,6 +205,17 @@ canvas { display: block; width: 100%; aspect-ratio: 1; }
 
 .utilities { margin-top: 9px; display: flex; justify-content: space-between; align-items: center; gap: 9px; }
 .utility-actions { display: flex; align-items: center; gap: 15px; margin-inline-start: auto; }
+#sound::before {
+  content: "";
+  display: inline-block;
+  width: .46em;
+  height: .46em;
+  margin-inline-end: .37em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  vertical-align: .05em;
+}
+#sound[aria-pressed="true"]::before { background: currentColor; }
 #rules-dialog {
   --rules-inset: clamp(15px, 4vw, 25px);
   width: min(44rem, calc(100% - 26px));

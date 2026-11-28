@@ -6,7 +6,9 @@ const output = new URL('dist/', root);
 const publicFiles = [
   'index.html',
   'styles.css',
+  'assets/audio',
   'assets/rules',
+  'src/footsteps.mjs',
   'src/orders.mjs',
   'src/print.mjs',
   'src/proof-play.mjs',

@@ -1,6 +1,7 @@
 import { compileOrder, directions, flipProof, matchingLines, startProof, stepProof, undoProof } from './print.mjs';
 import { firstOrder, generateOrder } from './orders.mjs';
 import { createPressView } from './proof-view.mjs';
+import { createFootsteps } from './footsteps.mjs';
 import { proofText } from './proof-text.mjs';
 
 const paper = document.querySelector('#paper');
@@ -18,11 +19,13 @@ const outcome = document.querySelector('#outcome');
 const record = document.querySelector('#step-record');
 const undo = document.querySelector('#undo');
 const languageButton = document.querySelector('#language');
+const soundButton = document.querySelector('#sound');
 const rulesOpen = document.querySelector('#rules-open');
 const rulesDialog = document.querySelector('#rules-dialog');
 const rulesBody = document.querySelector('#rules-body');
 const arrows = [...document.querySelectorAll('[data-direction]')];
 const render = createPressView(paper);
+const footsteps = createFootsteps();
 
 const lesson = [
   { direction: 'right', face: -1 },
@@ -31,9 +34,12 @@ const lesson = [
 ];
 
 const languageKey = 'proof-in-moonlight.language';
+const soundKey = 'sum-trail.sound';
 let language = 'en';
+let soundEnabled = true;
 try {
   if (localStorage.getItem(languageKey) === 'zh-CN') language = 'zh-CN';
+  soundEnabled = localStorage.getItem(soundKey) !== 'off';
 } catch {
   // Storage can be unavailable in embedded play.
 }
@@ -218,6 +224,7 @@ function move(direction) {
     offLessonAt = after.walked;
   }
   run = after;
+  if (soundEnabled) footsteps.play(run.face);
   show({ direction: directions[direction] });
   showControls();
 }
@@ -254,6 +261,17 @@ undo.addEventListener('click', undoMove);
 restart.addEventListener('click', reset);
 next.addEventListener('click', feedPaper);
 skip.addEventListener('click', () => { showGuide = !showGuide; showControls(); });
+soundButton.setAttribute('aria-pressed', String(soundEnabled));
+soundButton.addEventListener('click', () => {
+  soundEnabled = !soundEnabled;
+  soundButton.setAttribute('aria-pressed', String(soundEnabled));
+  if (!soundEnabled) footsteps.stop();
+  try {
+    localStorage.setItem(soundKey, soundEnabled ? 'on' : 'off');
+  } catch {
+    // The sound setting still applies to the current tab.
+  }
+});
 languageButton.addEventListener('click', () => {
   language = text.alternateLang;
   text = proofText[language];

@@ -1,0 +1,11 @@
+{
+  "name": "sum-trail",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test",
+    "analyze": "node scripts/analyze.mjs"
+  }
+}

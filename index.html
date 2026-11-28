@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c1caca">
+  <title>Sum Trail</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/proof-play.mjs"></script>
+</head>
+<body>
+  <main class="game" aria-labelledby="game-name">
+    <header class="heading">
+      <h1 id="game-name" data-i18n="game">Sum Trail</h1>
+      <div class="heading-actions">
+        <button id="map" type="button" aria-pressed="false"><span data-i18n="proof">Overview</span> <kbd>M</kbd></button>
+        <button id="restart" type="button" data-i18n="restart">Restart</button>
+      </div>
+    </header>
+    <div class="plate">
+      <div class="rail">
+        <span data-i18n="matchedLines">Matched lines</span>
+        <output id="matched" data-i18n-label="matchedLabel" aria-label="Matched rows and columns" aria-live="polite"></output>
+        <span id="face" class="face">+ Charcoal</span>
+      </div>
+      <canvas id="paper" width="540" height="540" aria-label="Three-by-three print and its row and column clues"></canvas>
+    </div>
+    <section class="guide" aria-live="polite">
+      <div class="guide-copy">
+        <h2 id="prompt">Loading the press</h2>
+        <p id="help"></p>
+      </div>
+      <div class="outcome" id="outcome" hidden>
+        <div class="score">
+          <span data-i18n="steps">Steps</span>
+          <output id="step-record" data-i18n-label="stepsLabel" aria-label="Steps in this proof"></output>
+        </div>
+        <button id="next" type="button"><span data-i18n="next">Next sheet</span> <kbd data-i18n="enter">Enter</kbd></button>
+      </div>
+    </section>
+    <div class="controls" data-i18n-label="controls" aria-label="Game controls">
+      <div class="arrows" role="group" data-i18n-label="move" aria-label="Move">
+        <button type="button" data-direction="left" data-i18n-label="left" aria-label="Move left">←</button>
+        <button type="button" data-direction="up" data-i18n-label="up" aria-label="Move up">↑</button>
+        <button type="button" data-direction="down" data-i18n-label="down" aria-label="Move down">↓</button>
+        <button type="button" data-direction="right" data-i18n-label="right" aria-label="Move right">→</button>
+      </div>
+      <div class="press-actions">
+        <button type="button" id="undo" title="Undo the last move">
+          <span class="control-cap" aria-hidden="true">↶</span>
+          <span class="control-label" data-i18n="undo">Undo</span>
+          <kbd>Z</kbd>
+        </button>
+        <button type="button" id="phase" aria-pressed="false" title="Flip to −">
+          <span class="control-cap" aria-hidden="true">−</span>
+          <span class="control-label" data-i18n="flip">Flip</span>
+          <kbd>Shift</kbd>
+        </button>
+      </div>
+    </div>
+    <footer class="utilities">
+      <button id="skip" class="quiet" type="button">Hide hints</button>
+      <div class="utility-actions">
+        <button id="rules-open" class="quiet" type="button" aria-haspopup="dialog" aria-controls="rules-dialog" data-i18n="rules">Rules</button>
+        <button id="language" class="quiet" type="button" lang="zh-CN" aria-label="切换到简体中文">中文</button>
+      </div>
+    </footer>
+  </main>
+  <dialog id="rules-dialog" aria-labelledby="rules-title">
+    <header class="rules-header">
+      <h2 id="rules-title" data-i18n="rules">Rules</h2>
+      <form method="dialog">
+        <button type="submit" data-i18n="close" autofocus>Close</button>
+      </form>
+    </header>
+    <div class="rules-scroll" tabindex="0" role="region" aria-labelledby="rules-title">
+      <p class="rules-intro" data-i18n="rulesIntro"></p>
+      <div id="rules-body" class="rules-body"></div>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "name": "Moon Maze",
+  "size": 6,
+  "fixedLoop": [
+    [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+    [5, 1], [4, 1], [4, 2], [5, 2], [5, 3], [4, 3],
+    [3, 3], [2, 3], [2, 2], [3, 2], [3, 1], [2, 1],
+    [1, 1], [1, 2], [1, 3], [1, 4], [2, 4], [3, 4],
+    [4, 4], [5, 4], [5, 5], [4, 5], [3, 5], [2, 5],
+    [1, 5], [0, 5], [0, 4], [0, 3], [0, 2], [0, 1]
+  ],
+  "fixedPassages": [[[1, 2], [2, 2]]],
+  "gates": [
+    {"id": "B", "passages": [[[0, 3], [1, 3]], [[1, 3], [2, 3]]], "initiallyOpen": 0},
+    {"id": "E", "passages": [[[4, 3], [4, 4]], [[5, 3], [5, 4]]], "initiallyOpen": 0},
+    {"id": "F", "passages": [[[1, 0], [1, 1]], [[2, 0], [2, 1]]], "initiallyOpen": 0},
+    {"id": "H", "passages": [[[0, 4], [1, 4]], [[1, 4], [1, 5]]], "initiallyOpen": 1},
+    {"id": "I", "passages": [[[3, 4], [3, 5]], [[4, 4], [4, 5]]], "initiallyOpen": 0},
+    {"id": "J", "passages": [[[2, 1], [2, 2]], [[3, 2], [4, 2]]], "initiallyOpen": 1},
+    {"id": "K", "passages": [[[3, 0], [3, 1]], [[4, 0], [4, 1]]], "initiallyOpen": 1},
+    {"id": "Track7", "passages": [[[5, 1], [5, 2]], [[4, 2], [4, 3]]], "initiallyOpen": 1},
+    {"id": "Track8", "passages": [[[3, 3], [3, 4]], [[3, 2], [3, 3]]], "initiallyOpen": 0},
+    {"id": "Track9", "passages": [[[2, 3], [2, 4]], [[2, 4], [2, 5]]], "initiallyOpen": 0}
+  ],
+  "pressureGates": [
+    {"plate": [2, 2], "passage": [[0, 2], [1, 2]]}
+  ],
+  "triggerRows": [
+    "F F F K K K",
+    "B F F K K Track7",
+    "B B J J Track7 Track7",
+    "B B B Track8 E E",
+    "H H Track9 I E E",
+    "H H Track9 I I E"
+  ],
+  "start": {"at": [2, 3], "steps": 3},
+  "firstPickup": {"at": [0, 2], "value": 5},
+  "guide": [
+    {"direction":"up","phase":"present","title":"Step onto the plate","text":"Press Up. Follow the groove to see which two walls swap."},
+    {"direction":"left","phase":"present","title":"Leave a footprint","text":"Press Left to leave the plate and reach the closed gate."},
+    {"direction":"left","phase":"past","title":"Use your last step","borrowTitle":"Let your past self hold the gate","borrowText":"Press Space. Your footprint holds the plate down in the moon-white maze.","text":"Press Left through the gate. The number refills your steps."}
+  ]
+}

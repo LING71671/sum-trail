@@ -1,0 +1,12 @@
+{
+  "name": "sum-trail",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    "directory": "./dist"
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "sum-trail.offfold.com", "custom_domain": true }
+  ]
+}
